@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Solos Agrários — Ora Ora! (Tema JoJo)</title>
+
+  <!-- Fontes -->
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Paleta e reset */
+    :root{
+      --bg:#0b0726;
+      --panel:#1b1136;
+      --accent:#ffd65a;
+      --accent-2:#8ae6c9;
+      --magenta:#ff5fa8;
+      --white: #f6f6ff;
+      --muted:#b9b0d6;
+      --card:#2b1b44;
+      --glow: 0 8px 30px rgba(255,214,90,0.12), 0 2px 6px rgba(0,0,0,0.6);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: "Roboto", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, rgba(11,7,38,1) 0%, rgba(8,4,22,1) 100%);
+      color:var(--white);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding-bottom:40px;
+    }
+
+    /* Header / Navbar */
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      padding:20px;
+      position:sticky;
+      top:0;
+      background:linear-gradient(90deg, rgba(11,7,38,0.9), rgba(11,7,38,0.6));
+      backdrop-filter: blur(6px);
+      z-index:50;
+      border-bottom:1px solid rgba(255,255,255,0.03);
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+    .logo{
+      width:56px;height:56px;border-radius:8px;
+      background:linear-gradient(135deg,var(--accent),var(--magenta));
+      display:grid;place-items:center;color:#221024;font-weight:700;
+      font-family:"Bangers",cursive;font-size:20px;box-shadow:var(--glow);
+      transform:skew(-8deg) rotate(-4deg);
+    }
+    h1.site-title{
+      font-family:"Bangers",cursive;
+      font-size:20px;letter-spacing:1px;color:var(--accent);
+      text-shadow: 0 2px 0 rgba(0,0,0,0.6);
+    }
+    nav a{
+      color:var(--muted);text-decoration:none;margin-left:14px;font-weight:500;
+    }
+    nav a:hover{color:var(--accent-2)}
+
+    /* Hero */
+    .hero{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:20px;
+      padding:48px 20px;
+      max-width:1100px;margin:20px auto;
+      align-items:center;
+    }
+    .hero-card{
+      background:
+        radial-gradient(ellipse at 10% 10%, rgba(255,255,255,0.04), transparent 10%),
+        linear-gradient(180deg, rgba(255,255,255,0.02), transparent 40%);
+      border-radius:12px;
+      padding:28px;
+      box-shadow:var(--glow);
+      display:flex;gap:20px;align-items:center;
+      border:1px solid rgba(255,255,255,0.04);
+    }
+    .hero-left{flex:1}
+    .hero-right{width:240px;text-align:center}
+    .title-main{
+      font-family:"Bangers",cursive;font-size:46px;color:var(--accent);
+      letter-spacing:1px;margin-bottom:6px;
+      text-shadow: 0 6px 20px rgba(255,214,90,0.12);
+    }
+    .subtitle{
+      color:var(--muted);font-size:16px;margin-bottom:16px;
+    }
+    .cta{
+      display:inline-block;
+      background:linear-gradient(90deg,var(--accent),var(--magenta));
+      color:#241124;padding:12px 18px;border-radius:10px;
+      text-decoration:none;font-weight:700;box-shadow:0 8px 30px rgba(255,95,168,0.12);
+    }
+    .hero-ornament{
+      font-family:"Bangers",cursive;color:rgba(255,255,255,0.07);
+      font-size:84px;transform:rotate(-12deg);user-select:none;
+    }
+
+    /* Layout */
+    main{max-width:1100px;margin:20px auto;padding:0 20px;display:grid;gap:22px}
+    section{background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);padding:20px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+
+    /* Grid for cards */
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:18px;
+    }
+
+    /* Stand-like cards for tipos de solo */
+    .stand{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:10px;padding:16px;position:relative;color:var(--white);
+      border-left:6px solid var(--accent);overflow:hidden;
+      transition:transform .28s ease, box-shadow .28s ease;
+    }
+    .stand:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(0,0,0,0.6)}
+    .stand .name{font-family:"Bangers",cursive;font-size:20px;color:var(--accent-2);margin-bottom:6px}
+    .stand .type{font-weight:700;color:var(--magenta);margin-bottom:10px}
+    .stand .desc{color:var(--muted);font-size:14px;margin-bottom:10px}
+    .stand .stat{display:flex;gap:8px;flex-wrap:wrap}
+    .pill{background:rgba(255,255,255,0.04);padding:6px 10px;border-radius:999px;font-weight:700;font-size:13px;color:var(--white)}
+    .stand .more{margin-top:12px;display:flex;justify-content:space-between;align-items:center}
+    .btn-more{
+      background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 10px;border-radius:8px;color:var(--accent);cursor:pointer;font-weight:700;
+    }
+
+    /* Características and curiosidades */
+    ul.clean{list-style:none;padding-left:0;display:grid;gap:8px}
+    li.item{
+      background:linear-gradient(90deg, rgba(255,255,255,0.01), transparent);
+      padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.02);
+      display:flex;gap:12px;align-items:flex-start;
+    }
+    .dot{
+      width:10px;height:10px;border-radius:50%;background:var(--accent);flex:0 0 10px;margin-top:6px;
+    }
+    .item h4{margin-bottom:6px;color:var(--accent-2)}
+    .muted-small{color:var(--muted);font-size:14px}
+
+    /* Footer */
+    footer{max-width:1100px;margin:20px auto;padding:18px;text-align:center;color:var(--muted);font-size:14px}
+
+    /* Responsive tweaks */
+    @media (min-width:900px){
+      .hero{grid-template-columns:1fr 360px}
+    }
+    @media (max-width:520px){
+      .title-main{font-size:36px}
+      .hero-ornament{font-size:54px}
+    }
+
+    /* Decorative "manga" onomatopoeia background */
+    .manga-bg{
+      position:fixed;right:20px;top:120px;opacity:0.06;font-family:"Bangers",cursive;
+      font-size:160px;color:var(--magenta);transform:rotate(-18deg);pointer-events:none;user-select:none;
+      mix-blend-mode:screen;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true">JO</div>
+      <div>
+        <h1 class="site-title">Solos Agrários — Ora Ora!</h1>
+        <div style="font-size:12px;color:var(--muted)">Tema inspirado em JoJo's Bizarre Adventure (estética)</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#tipos">Tipos</a>
+      <a href="#caracteristicas">Características</a>
+      <a href="#curiosidades">Curiosidades</a>
+      <a href="#referencias">Referências</a>
+    </nav>
+  </header>
+
+  <div class="manga-bg">ゴゴゴゴ</div>
+
+  <main>
+    <section class="hero-card" aria-label="Introdução">
+      <div class="hero-left">
+        <div class="title-main">Solos Agrários — O Poder da Terra</div>
+        <p class="subtitle">Conheça os tipos de solo que "lutam" pela produtividade e veja curiosidades e características essenciais para o manejo agrícola.</p>
+        <a class="cta" href="#tipos">Explorar Tipos de Solo</a>
+      </div>
+      <div class="hero-right">
+        <div class="hero-ornament">STAND</div>
+        <p style="color:var(--muted);font-size:13px;margin-top:10px">Cada solo tem personalidade, pontos fortes e fraquezas — assim como um Stand.</p>
+      </div>
+    </section>
+
+    <!-- Tipos de Solo -->
+    <section id="tipos">
+      <h2 style="color:var(--accent);font-family:'Bangers',cursive;margin-bottom:10px">Tipos de Solo — Stand Cards</h2>
+      <div class="grid">
+        <!-- Loam -->
+        <article class="stand" data-type="loam">
+          <div class="name">Stand: Terra Equilíbrio</div>
+          <div class="type">Solo: Terra Roxa (Loam)</div>
+          <div class="desc">Solo com boa mistura de areia, silte e argila — ideal para cultivo por equilibrar drenagem, retenção de água e nutrientes.</div>
+          <div class="stat">
+            <div class="pill">Fertilidade: Alta</div>
+            <div class="pill">Drenagem: Boa</div>
+            <div class="pill">Textura: Média</div>
+          </div>
+          <div class="more">
+            <div class="muted-small">Uso recomendado: hortas, cereais e culturas variadas.</div>
+            <button class="btn-more" aria-expanded="false">Detalhes</button>
+          </div>
+          <div class="extra" style="display:none;margin-top:12px;color:var(--muted)">
+            Loam é o "all-rounder": retém nutrientes e água sem encharcar, facilitando o desenvolvimento radicular.
+          </div>
+        </article>
+
+        <!-- Clay -->
+        <article class="stand" data-type="clay">
+          <div class="name">Stand: Argila Poderosa</div>
+          <div class="type">Solo: Argiloso (Clay)</div>
+          <div class="desc">Rico em partículas finas — alta retenção de água e nutrientes, porém com risco de compactação e drenagem lenta.</div>
+          <div class="stat">
+            <div class="pill">Fertilidade: Média-Alta</div>
+            <div class="pill">Drenagem: Baixa</div>
+            <div class="pill">Textura: Fina</div>
+          </div>
+          <div class="more">
+            <div class="muted-small">Desafio: trabalhabilidade em épocas úmidas.</div>
+            <button class="btn-more" aria-expanded="false">Detalhes</button>
+          </div>
+          <div class="extra" style="display:none;margin-top:12px;color:var(--muted)">
+            A argila é ótima para retenção de nutrientes, porém exige manejo (calagem, giro de culturas, drenagem) para evitar encharcamento.
+          </div>
+        </article>
+
+        <!-- Sand -->
+        <article class="stand" data-type="sand">
+          <div class="name">Stand: Areia Veloz</div>
+          <div class="type">Solo: Arenoso (Sand)</div>
+          <div class="desc">Partículas grandes que proporcionam ótima drenagem mas baixa retenção de água e nutrientes.</div>
+          <div class="stat">
+            <div class="pill">Fertilidade: Baixa</div>
+            <div class="pill">Drenagem: Excelente</div>
+            <div class="pill">Textura: Grossa</div>
+          </div>
+          <div class="more">
+            <div class="muted-small">Uso recomendado: culturas que toleram boa drenagem.</div>
+            <button class="btn-more" aria-expanded="false">Detalhes</button>
+          </div>
+          <div class="extra" style="display:none;margin-top:12px;color:var(--muted)">
+            Solo arenoso aquece rápido, trabalha fácil, mas precisa de adubação e irrigação mais frequentes para manter produtividade.
+          </div>
+        </article>
+
+        <!-- Silt -->
+        <article class="stand" data-type="silt">
+          <div class="name">Stand: Silte Suave</div>
+          <div class="type">Solo: Silte (Silt)</div>
+          <div class="desc">Textura sedosa; drena melhor que argila, retém mais água que areia; pode formar crostas.</div>
+          <div class="stat">
+            <div class="pill">Fertilidade: Média</div>
+            <div class="pill">Drenagem: Média</div>
+            <div class="pill">Textura: Fina</div>
+          </div>
+          <div class="more">
+            <div class="muted-small">Risco: erosão e compactação quando mal manejado.</div>
+            <button class="btn-more" aria-expanded="false">Detalhes</button>
+          </div>
+          <div class="extra" style="display:none;margin-top:12px;color:var(--muted)">
+            Silte é comum em planícies aluviais e responde bem a práticas de conservação do solo.
+          </div>
+        </article>
+
+        <!-- Peat -->
+        <article class="stand" data-type="peat">
+          <div class="name">Stand: Turfa Espectral</div>
+          <div class="type">Solo: Orgânico (Turfa/Peat)</div>
+          <div class="desc">Rico em matéria orgânica, muito claro e com alta capacidade de retenção de água; costuma ser ácido.</div>
+          <div class="stat">
+            <div class="pill">Fertilidade: Variável</div>
+            <div class="pill">Drenagem: Baixa</div>
+            <div class="pill">Textura: Fibrosa</div>
+          </div>
+          <div class="more">
+            <div class="muted-small">Uso: horticultura com correção de pH.</div>
+            <button class="btn-more" aria-expanded="false">Detalhes</button>
+          </div>
+          <div class="extra" style="display:none;margin-top:12px;color:var(--muted)">
+            Grande conteúdo orgânico favorece retenção de água e nutrientes, mas manejo de pH e reposição são necessários.
+          </div>
+        </article>
+
+        <!-- Chalk / Calcareous -->
+        <article class="stand" data-type="chalk">
+          <div class="name">Stand: Calcário Sério</div>
+          <div class="type">Solo: Calcário/Alcalino</div>
+          <div class="desc">Solo com alto teor de carbonato de cálcio — pH elevado que influencia disponibilidade de certos nutrientes.</div>
+          <div class="stat">
+            <div class="pill">pH: Alcalino</div>
+            <div class="pill">Fertilidade: Variável</div>
+            <div class="pill">Textura: Variável</div>
+          </div>
+          <div class="more">
+            <div class="muted-small">Atenção: micronutrientes como Fe e Zn podem ficar menos disponíveis.</div>
+            <button class="btn-more" aria-expanded="false">Detalhes</button>
+          </div>
+          <div class="extra" style="display:none;margin-top:12px;color:var(--muted)">
+            Em solos calcários, práticas que aumentem matéria orgânica ajudam a tornar nutrientes mais disponíveis.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Características -->
+    <section id="caracteristicas">
+      <h2 style="color:var(--accent);font-family:'Bangers',cursive;margin-bottom:10px">Características Importantes</h2>
+      <ul class="clean">
+        <li class="item">
+          <div class="dot" style="background:var(--accent)"></div>
+          <div>
+            <h4>Estrutura do solo</h4>
+            <div class="muted-small">A agregação entre partículas determina como o solo retém água, ar e facilita o crescimento de raízes.</div>
+          </div>
+        </li>
+        <li class="item">
+          <div class="dot" style="background:var(--magenta)"></div>
+          <div>
+            <h4>Textura</h4>
+            <div class="muted-small">Proporção de areia, silte e argila — influencia drenagem e disponibilidade de nutrientes.</div>
+          </div>
+        </li>
+        <li class="item">
+          <div class="dot" style="background:var(--accent-2)"></div>
+          <div>
+            <h4>Matéria orgânica</h4>
+            <div class="muted-small">Fonte de nutrientes e melhora da capacidade de retenção de água e da estrutura.</div>
+          </div>
+        </li>
+        <li class="item">
+          <div class="dot" style="background:var(--accent)"></div>
+          <div>
+            <h4>pH</h4>
+            <div class="muted-small">Controla a disponibilidade de nutrientes; a correção de pH (calagem) é prática comum.</div>
+          </div>
+        </li>
+        <li class="item">
+          <div class="dot" style="background:var(--magenta)"></div>
+          <div>
+            <h4>Drenagem</h4>
+            <div class="muted-small">Solos mal drenados podem causar asfixia radicular; solos muito drenantes demandam irrigação.</div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Curiosidades -->
+    <section id="curiosidades">
+      <h2 style="color:var(--accent);font-family:'Bangers',cursive;margin-bottom:10px">Curiosidades Agrárias</h2>
+      <ul class="clean">
+        <li class="item">
+          <div class="dot" style="background:var(--accent-2)"></div>
+          <div>
+            <h4>Solo que "canta"</h4>
+            <div class="muted-small">Em algumas regiões, gases liberados no subsolo provocam ruídos ou efervescência quando a água entra — fenômeno curioso em solos orgânicos e turfas.</div>
+          </div>
+        </li>
+        <li class="item">
+          <div class="dot" style="background:var(--accent)"></div>
+          <div>
+            <h4>Solo mais antigo</h4>
+            <div class="muted-small">Perfis de solo com centenas de milhares de anos existem e são usados para estudar climas do passado (paleossolos).</div>
+          </div>
+        </li>
+        <li class="item">
+          <div class="dot" style="background:var(--magenta)"></div>
+          <div>
+            <h4>Solo e arte</h4>
+            <div class="muted-small">Pigmentos naturais (ocre, terracota) vêm de minerais do solo usados em pinturas desde a pré-história.</div>
+          </div>
+        </li>
+        <li class="item">
+          <div class="dot" style="background:var(--accent-2)"></div>
+          <div>
+            <h4>Importância climática</h4>
+            <div class="muted-small">Solos armazenam mais carbono que a atmosfera e vegetação combinadas — manejo adequado ajuda a mitigar mudanças climáticas.</div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Referências / Aprenda mais -->
+    <section id="referencias">
+      <h2 style="color:var(--accent);font-family:'Bangers',cursive;margin-bottom:10px">Referências & Aprenda Mais</h2>
+      <p class="muted-small">Para um estudo mais técnico consulte materiais sobre pedologia, como livros-texto, serviços de extensão rural e artigos científicos. Exemplos: FAO (solo), EMBRAPA (manejo de solos), literaturas de pedologia.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div>Desenvolvido com estilo "JoJo" — conteúdo educacional sobre solos agrários. © 2026</div>
+  </footer>
+
+  <script>
+    // Script simples para toggles de "Detalhes" nas cartas
+    document.querySelectorAll('.btn-more').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const stand = btn.closest('.stand');
+        const extra = stand.querySelector('.extra');
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        if(expanded){
+          extra.style.display = 'none';
+          btn.setAttribute('aria-expanded','false');
+          btn.textContent = 'Detalhes';
+        } else {
+          extra.style.display = 'block';
+          btn.setAttribute('aria-expanded','true');
+          btn.textContent = 'Esconder';
+        }
+      });
+    });
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('nav a').forEach(a=>{
+      a.addEventListener('click', e=>{
+        e.preventDefault();
+        const id = a.getAttribute('href');
+        document.querySelector(id).scrollIntoView({behavior:'smooth',block:'start'});
+      });
+    });
+  </script>
+</body>
+</html>
